@@ -1,0 +1,18 @@
+<div class="contenedor">
+  <h1>Sistema de Rescate Animal</h1>
+
+  <div class="resumen">
+    <div>
+      Total: <strong>{{ totalRescates }}</strong>
+    </div>
+    <div>
+      En evaluación: <strong>{{ enEvaluacion }}</strong>
+    </div>
+    <div>
+      Adoptados: <strong>{{ adoptados }}</strong>
+    </div>
+  </div>
+
+  <app-formulario (rescateCreado)="cargarRescates()"></app-formulario>
+  <app-lista [rescates]="rescates" (cambioRealizado)="cargarRescates()"></app-lista>
+</div>

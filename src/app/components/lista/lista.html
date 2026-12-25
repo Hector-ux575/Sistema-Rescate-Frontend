@@ -1,0 +1,32 @@
+<div class="card">
+  <h3>Lista de Rescates</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Reportante</th>
+        <th>Tipo</th>
+        <th>Fecha</th>
+        <th>Descripción</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of rescates; track item._id) {
+        <tr>
+          <td>{{ item.nombre }} ({{ item.correo }})</td>
+          <td>{{ item.tipo }}</td>
+          <td>{{ item.fecha }}</td>
+          <td>{{ item.descripcion }}</td>
+          <td>
+            <strong>{{ item.estado || 'En evaluación' }}</strong>
+          </td>
+          <td>
+            <button (click)="adoptar(item._id)">Adoptado</button>
+            <button (click)="eliminar(item._id)">Eliminar</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

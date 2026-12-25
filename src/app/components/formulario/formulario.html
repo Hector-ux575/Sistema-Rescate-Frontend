@@ -1,0 +1,32 @@
+<div class="card">
+  <h3>Reportar Nuevo Rescate</h3>
+  <form (ngSubmit)="enviarFormulario()">
+    <input
+      type="text"
+      [(ngModel)]="nuevoRescate.nombre"
+      name="nombre"
+      placeholder="Tu nombre"
+      required
+    />
+    <input
+      type="email"
+      [(ngModel)]="nuevoRescate.correo"
+      name="correo"
+      placeholder="Tu correo"
+      required
+    />
+    <select [(ngModel)]="nuevoRescate.tipo" name="tipo" required>
+      <option value="canino">Canino</option>
+      <option value="felino">Felino</option>
+      <option value="otro">Otro</option>
+    </select>
+    <input type="date" [(ngModel)]="nuevoRescate.fecha" name="fecha" required />
+    <textarea
+      [(ngModel)]="nuevoRescate.descripcion"
+      name="descripcion"
+      placeholder="Descripción del rescate"
+      required
+    ></textarea>
+    <button type="submit">Registrar Rescate</button>
+  </form>
+</div>
